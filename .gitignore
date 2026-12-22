@@ -1,0 +1,15 @@
+# Flutter / Dart build & cache folders
+**/build/
+**/.dart_tool/
+**/.pub-cache/
+**/.pub/
+**/flutter_*.png
+**/linked_*.ds
+**/unlinked.ds
+**/unlinked_spec.ds
+
+# IDE & OS files
+**/.idea/
+**/*.iml
+**/.vscode/
+.DS_Store
