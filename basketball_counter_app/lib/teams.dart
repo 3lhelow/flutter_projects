@@ -2,25 +2,43 @@ import 'package:flutter/material.dart';
 
 import 'app_button.dart';
 
-class Teams extends StatelessWidget {
-  final int score;
+class Team extends StatefulWidget {
   final String teamName;
-  
-  const Teams({super.key, required this.score, required this.teamName});
+
+  const Team({super.key, required this.teamName});
+
+  @override
+  State<Team> createState() => TeamState();
+}
+
+class TeamState extends State<Team> {
+  int _score = 0;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(teamName, style: TextStyle(fontSize: 32)),
-        Text(score.toString(), style: TextStyle(fontSize: 150)),
+        Text(widget.teamName, style: TextStyle(fontSize: 32)),
+        Text(_score.toString(), style: TextStyle(fontSize: 150)),
 
-        AppButton(text: 'Add 1 Point', onPressed: () {}),
-        const SizedBox(height: 20,),
-        AppButton(text: 'Add 2 Point', onPressed: () {}),
-        const SizedBox(height: 20,),
-        AppButton(text: 'Add 3 Point', onPressed: () {}),
+        AppButton(text: 'Add 1 Point', onPressed: () => _addPoints(1)),
+        const SizedBox(height: 20),
+        AppButton(text: 'Add 2 Point', onPressed: () => _addPoints(2)),
+        const SizedBox(height: 20),
+        AppButton(text: 'Add 3 Point', onPressed: () => _addPoints(3)),
       ],
     );
+  }
+
+  void _addPoints(int point) {
+    setState(() {
+      _score += point;
+    });
+  }
+
+  void reset() {
+    setState(() {
+      _score = 0;
+    });
   }
 }

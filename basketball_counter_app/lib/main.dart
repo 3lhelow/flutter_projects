@@ -16,13 +16,16 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const PointsCounter(),
+      home: PointsCounter(),
     );
   }
 }
 
 class PointsCounter extends StatelessWidget {
-  const PointsCounter({super.key});
+  final GlobalKey<TeamState> teamAKey = GlobalKey<TeamState>();
+  final GlobalKey<TeamState> teamBKey = GlobalKey<TeamState>();
+
+  PointsCounter({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +35,6 @@ class PointsCounter extends StatelessWidget {
         title: Text("Points Counter", style: TextStyle(color: Colors.white)),
       ),
 
-      // column, divider, column
       body: SafeArea(
         child: Column(
           children: [
@@ -41,17 +43,23 @@ class PointsCounter extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Teams(score: 0, teamName: "Team A"),
+                  Team(key: teamAKey, teamName: "Team A"),
                   const SizedBox(
                     height: 450,
                     child: VerticalDivider(color: Colors.grey, thickness: 1),
                   ),
-                  Teams(score: 0, teamName: "Team B"),
+                  Team(key: teamBKey,teamName: "Team B"),
                 ],
               ),
             ),
             const Spacer(flex: 4),
-            AppButton(text: "Add 1 Point", onPressed: () {}),
+            AppButton(
+              text: "Reset",
+              onPressed: () {
+                teamAKey.currentState?.reset();
+                teamBKey.currentState?.reset();
+              },
+            ),
             const Spacer(flex: 4),
           ],
         ),
