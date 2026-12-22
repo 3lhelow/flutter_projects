@@ -31,9 +31,11 @@ class TeamState extends State<Team> {
   }
 
   void _addPoints(int point) {
-    setState(() {
-      _score += point;
-    });
+    if (_score + point < 100) {
+      setState(() {
+        _score += point;
+      });
+    }
   }
 
   void reset() {
