@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Learn Flutter',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
       home: MyHomePage(),
     );
   }
@@ -32,7 +32,8 @@ class MyHomePage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            CircleAvatar(
+
+            const CircleAvatar(
               radius: 112,
               backgroundColor: Colors.white,
               child: CircleAvatar(
@@ -46,7 +47,7 @@ class MyHomePage extends StatelessWidget {
               style: GoogleFonts.pacifico(color: Colors.white, fontSize: 32),
             ),
 
-            Text(
+            const Text(
               "Flutter Developer",
               style: TextStyle(
                 color: blueGray,
@@ -55,7 +56,7 @@ class MyHomePage extends StatelessWidget {
               ),
             ),
 
-            Divider(
+            const Divider(
               color: blueGray,
               thickness: 2,
               indent: 60,
@@ -63,16 +64,18 @@ class MyHomePage extends StatelessWidget {
               height: 20,
             ),
 
-            Data(
+            const Data(
               color: darkSlateBlue,
               text: '(+20) 1234567890',
               icon: Icons.phone,
             ),
-            Data(
+
+            const Data(
               color: darkSlateBlue,
               text: 'email@example.com',
               icon: Icons.mail,
             ),
+
           ],
         ),
       ),
@@ -95,7 +98,7 @@ class Data extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       height: 65,
       decoration: BoxDecoration(
         color: Colors.white,
@@ -103,10 +106,10 @@ class Data extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SizedBox(width: 8),
+          const SizedBox(width: 8),
           Icon(icon, size: 32, color: color),
-          SizedBox(width: 12),
-          Text(text, style: TextStyle(fontSize: 24)),
+          const SizedBox(width: 12),
+          Text(text, style: const TextStyle(fontSize: 24)),
         ],
       ),
     );
