@@ -12,7 +12,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Learn Flutter',
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
       home: MyHomePage(),
     );
   }
@@ -65,13 +67,13 @@ class MyHomePage extends StatelessWidget {
             ),
 
             const Data(
-              color: darkSlateBlue,
+              iconColor: darkSlateBlue,
               text: '(+20) 1234567890',
               icon: Icons.phone,
             ),
 
             const Data(
-              color: darkSlateBlue,
+              iconColor: darkSlateBlue,
               text: 'email@example.com',
               icon: Icons.mail,
             ),
@@ -84,33 +86,29 @@ class MyHomePage extends StatelessWidget {
 }
 
 class Data extends StatelessWidget {
-  final Color color;
+  final Color iconColor;
   final String text;
   final IconData icon;
 
   const Data({
     super.key,
-    required this.color,
+    required this.iconColor,
     required this.text,
     required this.icon,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Card(
+      elevation: 0,
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-      height: 65,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(16),
       ),
-      child: Row(
-        children: [
-          const SizedBox(width: 8),
-          Icon(icon, size: 32, color: color),
-          const SizedBox(width: 12),
-          Text(text, style: const TextStyle(fontSize: 24)),
-        ],
+      child: ListTile(
+        leading: Icon(icon, color: iconColor, size: 32),
+        title: Text(text, style: const TextStyle(fontSize: 24)),
       ),
     );
   }
