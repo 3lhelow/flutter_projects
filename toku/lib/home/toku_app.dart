@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:toku/home/widgets/category_item.dart';
 import 'package:toku/number/number_page.dart';
 import 'package:toku/utilities/app_navigators.dart';
-import 'package:toku/home/widgets/category_item.dart';
+
+import '../family/family_page.dart';
 
 class TokuApp extends StatelessWidget {
   const TokuApp({super.key});
@@ -20,12 +22,14 @@ class TokuApp extends StatelessWidget {
           CategoryItem(
             title: "Numbers",
             color: Color(0xffEF9235),
-            onTap: () {
-              navigateTo(context, NumberPage());
-            },
+            onTap: () => navigateTo(context, NumberPage()),
           ),
           CategoryItem(title: "Color", color: Color(0xff79359F)),
-          CategoryItem(title: "Family Members", color: Color(0xff558837)),
+          CategoryItem(
+            title: "Family Members",
+            color: Color(0xff558837),
+            onTap: () => navigateTo(context, FamilyPage()),
+          ),
           CategoryItem(title: "Phrases", color: Color(0xff50ADC7)),
         ],
       ),

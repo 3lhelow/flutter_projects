@@ -3,31 +3,34 @@ import 'package:flutter/material.dart';
 import 'package:toku/models/item_model.dart';
 
 class Item extends StatelessWidget {
-  final ItemModel number;
+  final ItemModel itemModel;
   final Color color;
 
-  const Item({super.key, required this.number, required this.color});
+  const Item({super.key, required this.itemModel, required this.color});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 100,
-      color: color, // Color(0xffEF9235)
+      color: color,
       child: Row(
         children: [
-          if (number.image != null)
-            Container(color: Color(0xffFFF6DC), child: Image.asset(number.image!)),
+          if (itemModel.image != null)
+            Container(
+              color: Color(0xffFFF6DC),
+              child: Image.asset(itemModel.image!),
+            ),
           Padding(
             padding: const EdgeInsets.only(left: 16.0),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  number.japanName,
+                  itemModel.japanName,
                   style: TextStyle(color: Colors.white, fontSize: 18),
                 ),
                 Text(
-                  number.englishName,
+                  itemModel.englishName,
                   style: TextStyle(color: Colors.white, fontSize: 18),
                 ),
               ],
@@ -40,7 +43,7 @@ class Item extends StatelessWidget {
               onPressed: () async {
                 final player = AudioPlayer();
                 await player.setVolume(1);
-                await player.play(AssetSource(number.sound));
+                await player.play(AssetSource(itemModel.sound));
               },
               icon: Icon(Icons.play_arrow),
               color: Colors.white,
