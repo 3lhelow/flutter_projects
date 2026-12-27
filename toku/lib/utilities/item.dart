@@ -20,23 +20,31 @@ class Item extends StatelessWidget {
               color: Color(0xffFFF6DC),
               child: Image.asset(itemModel.image!),
             ),
-          Padding(
-            padding: const EdgeInsets.only(left: 16.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  itemModel.japanName,
-                  style: TextStyle(color: Colors.white, fontSize: 18),
-                ),
-                Text(
-                  itemModel.englishName,
-                  style: TextStyle(color: Colors.white, fontSize: 18),
-                ),
-              ],
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 16.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    itemModel.japanName,
+                    style: TextStyle(color: Colors.white, fontSize: 18),
+                    maxLines: 2,
+                    softWrap: true,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    itemModel.englishName,
+                    style: TextStyle(color: Colors.white, fontSize: 18),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
             ),
           ),
-          Spacer(flex: 1),
+
           Padding(
             padding: const EdgeInsets.only(right: 16.0),
             child: IconButton(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:toku/home/widgets/category_item.dart';
 import 'package:toku/number/number_page.dart';
+import 'package:toku/phrases/phrases_page.dart';
 import 'package:toku/utilities/app_navigators.dart';
 
 import '../family/family_page.dart';
@@ -30,7 +31,11 @@ class TokuApp extends StatelessWidget {
             color: Color(0xff558837),
             onTap: () => navigateTo(context, FamilyPage()),
           ),
-          CategoryItem(title: "Phrases", color: Color(0xff50ADC7)),
+          CategoryItem(
+            title: "Phrases",
+            color: Color(0xff50ADC7),
+            onTap: () => navigateTo(context, PhrasesPage()),
+          ),
         ],
       ),
     );

@@ -17,11 +17,11 @@ class ListViewItem extends StatelessWidget {
         return Item(itemModel: items[index], color: color);
       },
       separatorBuilder: (BuildContext context, int index) {
-        return const Divider(
+        return Divider(
           height: 1,
           thickness: 1,
           color: Colors.grey,
-          indent: 100,
+          indent: items[index].image != null ? 100 : 0,
         );
       },
     );
