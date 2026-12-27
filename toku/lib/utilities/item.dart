@@ -1,20 +1,22 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:toku/number/models/number.dart';
+import 'package:toku/models/item_model.dart';
 
 class Item extends StatelessWidget {
-  final Number number;
+  final ItemModel number;
+  final Color color;
 
-  const Item({super.key, required this.number});
+  const Item({super.key, required this.number, required this.color});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 100,
-      color: Color(0xffEF9235),
+      color: color, // Color(0xffEF9235)
       child: Row(
         children: [
-          Container(color: Color(0xffFFF6DC), child: Image.asset(number.image)),
+          if (number.image != null)
+            Container(color: Color(0xffFFF6DC), child: Image.asset(number.image!)),
           Padding(
             padding: const EdgeInsets.only(left: 16.0),
             child: Column(
