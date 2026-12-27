@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:toku/screens/number_page.dart';
+import 'package:toku/number/number_page.dart';
 import 'package:toku/utilities/app_navigators.dart';
-import 'package:toku/widgets/category_item.dart';
+import 'package:toku/home/widgets/category_item.dart';
 
 class TokuApp extends StatelessWidget {
   const TokuApp({super.key});

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:toku/screens/toku_app.dart';
+import 'package:toku/home/toku_app.dart';
 
 void main() {
   runApp(const MyApp());
